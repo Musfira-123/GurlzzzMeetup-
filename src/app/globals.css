@@ -1,26 +1,226 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   Meetup with Gurlzzz: design tokens
+   Deep forest green and warm cream, with baby pink accents. No italics.
+--------------------------------------------------------------------------- */
+@theme {
+  /* Two colours only: deep forest green and warm cream (plus their tints) */
+  --color-ink: #17271f; /* darkest green: text and dark surfaces */
+  --color-ink-soft: #4b5a52;
+  --color-cream: #f4efe6; /* page background */
+  --color-foam: #faf7f1; /* cards */
+  --color-latte: #e2dbcc; /* borders, quiet fills */
+  --color-berry: #1f3a2f; /* primary green */
+  --color-berry-deep: #142820;
+  --color-berry-soft: #e4e8df;
+  --color-coral: #1f3a2f;
+  --color-coral-soft: #e4e8df;
+  --color-saffron: #e6dcc6; /* cream accent on dark */
+  --color-saffron-soft: #efe8d9;
+  --color-teal: #1f3a2f;
+  --color-teal-soft: #e4e8df;
+  --color-lilac: #e6dcc6;
+  --color-lilac-soft: #efe8d9;
+
+  /* Baby pink accent: buttons, borders, highlights */
+  --color-blush: #f5cfd9;
+  --color-blush-deep: #e7a3b5;
+  --color-blush-soft: #fbe8ed;
+
+  /* Legacy names used by the form and admin */
+  --color-espresso: #17271f;
+  --color-cocoa: #17271f;
+  --color-umber: #4b5a52;
+  --color-walnut: #1f3a2f;
+  --color-taupe: #7a857e;
+  --color-stone: #a9b0a8;
+  --color-sand: #e2dbcc;
+  --color-linen: #efe8d9;
+  --color-ivory: #f4efe6;
+  --color-paper: #faf7f1;
+  --color-brass: #1f3a2f;
+  --color-brass-light: #e6dcc6;
+  --color-error: #a33a2a;
+
+  --font-serif: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif; /* headings: same clean sans */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem);
+  --text-display--line-height: 1.08;
+  --text-title: clamp(1.9rem, 1.4rem + 1.6vw, 2.9rem);
+  --text-title--line-height: 1.15;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overflow-x: clip;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blush-deep);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------------------------------------------------------------------------
+   Utilities
+--------------------------------------------------------------------------- */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Kept as a hook for the highlighted words in headings: colour only, never italic. */
+@utility wonk {
+  font-style: normal;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+--------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 1s var(--ease-out-soft);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 1s var(--ease-out-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Gentle looping motion for the animated SVG scene */
+.anim-float,
+.anim-breathe,
+.anim-steam,
+.anim-dot,
+.anim-grow {
+  transform-box: fill-box;
+}
+.anim-float {
+  animation: float 5s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.anim-breathe {
+  transform-origin: bottom center;
+  animation: breathe 4s ease-in-out infinite;
+}
+.anim-steam {
+  transform-origin: bottom center;
+  animation: steam 2.8s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.anim-dot {
+  animation: dot 1.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.anim-grow {
+  transform-origin: bottom center;
+  animation: grow 3.2s var(--ease-out-soft) infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(6px) scaleY(0.8); }
+  40% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-16px) scaleY(1.1); }
+}
+@keyframes dot {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes grow {
+  0% { transform: scaleY(0.2); }
+  45%, 85% { transform: scaleY(1); }
+  100% { transform: scaleY(0.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-breathe,
+  .anim-steam,
+  .anim-dot,
+  .anim-grow {
+    animation: none !important;
+  }
+  .reveal,
+  .rise {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* FAQ accordion */
+details.faq::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 0.45s var(--ease-out-soft),
+    content-visibility 0.45s allow-discrete;
+}
+details.faq[open]::details-content {
+  block-size: auto;
+}
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
+details.faq summary::-webkit-details-marker {
+  display: none;
 }
