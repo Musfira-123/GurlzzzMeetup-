@@ -18,7 +18,7 @@ const jsonLd = {
       url: site.url,
       description: site.description,
       areaServed: { "@type": "City", name: "Karachi", containedInPlace: "Pakistan" },
-      sameAs: [site.social.linkedin, site.social.instagram],
+      sameAs: [site.social.linkedin],
     },
     {
       "@type": "FAQPage",

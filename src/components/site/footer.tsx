@@ -1,5 +1,5 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { InstagramIcon, LinkedInIcon, Wordmark } from "@/components/brand-icons";
+import { LinkedInIcon, Wordmark } from "@/components/brand-icons";
 import { site } from "@/lib/site";
 
 const nav = [
@@ -12,7 +12,6 @@ const nav = [
 
 const social = [
   { href: site.social.linkedin, label: "LinkedIn", icon: LinkedInIcon },
-  { href: site.social.instagram, label: "Instagram", icon: InstagramIcon },
 ];
 
 export function Footer() {

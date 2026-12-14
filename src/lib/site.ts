@@ -20,6 +20,5 @@ export const site = {
   ],
   social: {
     linkedin: "https://www.linkedin.com/",
-    instagram: "https://www.instagram.com/",
   },
 } as const;
