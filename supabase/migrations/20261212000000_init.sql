@@ -67,7 +67,7 @@ create table if not exists public.applications (
   full_name            text   not null check (char_length(full_name) between 2 and 120),
   email                citext not null check (char_length(email) between 5 and 254),
   phone                text   not null check (char_length(phone) between 7 and 30),
-  occupation           text   not null check (char_length(occupation) between 2 and 120),
+  occupation           text   not null check (char_length(occupation) between 2 and 1000),
   linkedin_url         text            check (linkedin_url is null or linkedin_url ~* '^https://([a-z]{2,3}\.)?linkedin\.com/'),
 
   -- Interests and ideas

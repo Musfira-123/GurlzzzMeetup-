@@ -28,7 +28,7 @@ export const applicationSchema = z.object({
     .min(1, "Please enter your contact number.")
     .max(30, "That number looks too long.")
     .refine((v) => /^[+\d][\d\s-]{6,}$/.test(v), "Please enter a valid phone number."),
-  occupation: trimmed(2, 120, "answer"),
+  occupation: trimmed(2, 1000, "answer"),
   linkedinUrl: z
     .string()
     .trim()
