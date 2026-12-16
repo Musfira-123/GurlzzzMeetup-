@@ -13,7 +13,6 @@ type Person = {
   link: { kind: "github" | "linkedin"; url: string };
 };
 
-const hosts: Person[] = site.hosts.map((h) => ({ ...h, link: { kind: "linkedin", url: h.linkedin } }));
 const team: Person[] = site.team.map((t) => ({ ...t, link: { kind: t.link.kind, url: t.link.url } }));
 
 /** Round photo, or the first letter until the photo file is added to /public/images. */
@@ -45,7 +44,7 @@ function PersonCard({ person, size }: { person: Person; size: "lg" | "md" }) {
     >
       <Avatar person={person} size={size} />
       <h3 className={`mt-5 font-semibold text-ink ${size === "lg" ? "text-2xl" : "text-xl"}`}>{person.name}</h3>
-      <p className="mt-1.5 max-w-full text-balance rounded-2xl bg-blush-soft px-3 py-0.5 text-sm font-semibold text-berry">{person.role}</p>
+      <p className="mt-1.5 whitespace-nowrap rounded-full bg-blush-soft px-3 py-0.5 text-sm font-semibold text-berry">{person.role}</p>
       {hasProfile && (
       <a
         href={person.link.url}
@@ -66,22 +65,12 @@ export function Hosts() {
   return (
     <section id="hosts" className="scroll-mt-20 bg-foam py-20 sm:py-24">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-        <SectionHeading align="center" title="Hosted By" subtitle="Meet your hosts." />
+        <SectionHeading align="center" title="Hosted By" subtitle="Meet the girls behind the meetup." />
 
-        <ul className="mx-auto mt-12 grid max-w-3xl gap-5 sm:grid-cols-2">
-          {hosts.map((h, i) => (
-            <Reveal as="li" key={h.name} delay={i * 100}>
-              <PersonCard person={h} size="lg" />
-            </Reveal>
-          ))}
-        </ul>
-
-        <Reveal>
-          <h3 className="mt-16 text-center text-sm font-semibold tracking-wide text-ink-soft uppercase">The team</h3>
-        </Reveal>
-        <ul className="mx-auto mt-6 grid max-w-3xl gap-5 sm:grid-cols-2">
+        {/* Flex-wrap keeps a short last row centred (3 + 2 on desktop). */}
+        <ul className="mx-auto mt-12 flex max-w-5xl flex-wrap justify-center gap-5">
           {team.map((t, i) => (
-            <Reveal as="li" key={t.name} delay={i * 100}>
+            <Reveal as="li" key={t.name} delay={(i % 3) * 100} className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]">
               <PersonCard person={t} size="lg" />
             </Reveal>
           ))}
