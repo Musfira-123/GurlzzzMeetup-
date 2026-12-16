@@ -34,8 +34,7 @@ export const site = {
     {
       name: "Musfira Owais",
       role: "Tech Lead",
-      // Put the GitHub profile here, e.g. "https://github.com/username". The button stays hidden until then.
-      link: { kind: "github", url: "https://github.com/" },
+      link: { kind: "github", url: "https://github.com/maryam-sheikh-123" },
       photo: "/images/team-musfira-owais.jpg",
     },
     {
