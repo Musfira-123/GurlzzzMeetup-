@@ -75,10 +75,10 @@ export function Hosts() {
         <Reveal>
           <h3 className="mt-16 text-center text-sm font-semibold tracking-wide text-ink-soft uppercase">The team</h3>
         </Reveal>
-        <ul className="mx-auto mt-6 grid max-w-2xl gap-5 sm:grid-cols-2">
+        <ul className="mx-auto mt-6 grid max-w-3xl gap-5 sm:grid-cols-2">
           {team.map((t, i) => (
             <Reveal as="li" key={t.name} delay={i * 100}>
-              <PersonCard person={t} size="md" />
+              <PersonCard person={t} size="lg" />
             </Reveal>
           ))}
         </ul>
