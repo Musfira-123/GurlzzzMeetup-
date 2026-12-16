@@ -15,8 +15,18 @@ export const site = {
   meetupWhere: "A private café in Karachi",
   /** Hosts shown in the "Hosted by" section. Replace the LinkedIn links with the real profiles. */
   hosts: [
-    { name: "Ayesha", role: "Host", linkedin: "https://www.linkedin.com/in/ayesha-owais-58402a405/" },
-    { name: "Warda", role: "Host", linkedin: "https://www.linkedin.com/in/wardaowais/" },
+    {
+      name: "Ayesha Owais",
+      role: "Host",
+      linkedin: "https://www.linkedin.com/in/ayesha-owais-58402a405/",
+      photo: "/images/host-ayesha-owais.jpg",
+    },
+    {
+      name: "Ayesha Mughal",
+      role: "Host",
+      linkedin: "https://www.linkedin.com/in/ayesha-mughal-in-tech/",
+      photo: "/images/host-ayesha-mughal.png",
+    },
   ],
   social: {
     linkedin: "https://www.linkedin.com/",
