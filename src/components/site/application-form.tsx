@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, CircleAlert, LoaderCircle } from "lucide-react";
 import { submitApplication, type ApplyState } from "@/app/actions/apply";
 import {
@@ -106,12 +106,58 @@ function LongAnswer({
 
 const initial: ApplyState = { status: "idle" };
 
+/** Answers are kept in this browser until the application is sent, so a refresh or a failed send loses nothing. */
+const DRAFT_KEY = "gurlzzz-apply-draft";
+
+function saveDraft(form: HTMLFormElement) {
+  const draft: Record<string, string | string[] | boolean> = {};
+  for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+    if (!el.name || el.name === "company_fax") continue;
+    if (el.type === "checkbox") {
+      if (el.name === "consent") draft.consent = el.checked;
+      else if (el.checked) draft[el.name] = [...((draft[el.name] as string[]) ?? []), el.value];
+    } else {
+      draft[el.name] = el.value;
+    }
+  }
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  } catch {}
+}
+
+function restoreDraft(form: HTMLFormElement) {
+  let draft: Record<string, string | string[] | boolean>;
+  try {
+    draft = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "null");
+  } catch {
+    return;
+  }
+  if (!draft) return;
+  for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+    if (!el.name || !(el.name in draft)) continue;
+    const v = draft[el.name];
+    if (el.type === "checkbox") el.checked = Array.isArray(v) ? v.includes(el.value) : v === true;
+    else if (typeof v === "string") el.value = v;
+  }
+}
+
+function clearDraft() {
+  try {
+    localStorage.removeItem(DRAFT_KEY);
+  } catch {}
+}
+
 export function ApplicationForm() {
   const [state, setState] = useState<ApplyState>(initial);
   const [pending, startTransition] = useTransition();
   const [errors, setErrors] = useState<ApplicationFieldErrors>({});
   const [step, setStep] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (formRef.current) restoreDraft(formRef.current);
+  }, []);
 
   const focusField = (name?: string) => {
     if (name) requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(`[name="${name}"]`)?.focus());
@@ -153,8 +199,20 @@ export function ApplicationForm() {
     }
 
     setErrors({});
+    setFailed(false);
     startTransition(async () => {
-      const result = await submitApplication(state, fd);
+      let result: ApplyState;
+      try {
+        result = await submitApplication(state, fd);
+      } catch {
+        // The request never got an answer: a dropped connection, or the page is older than the live site.
+        // Keep the answers and ask for a refresh instead of letting the whole page crash.
+        saveDraft(formRef.current!);
+        setFailed(true);
+        setState({ status: "error", message: "Your application didn\u2019t go through. Your answers are saved: refresh the page and press Submit again." });
+        return;
+      }
+      if (result.status === "success") clearDraft();
       setState(result);
       if (result.status === "error" && result.errors) {
         const firstStep = Math.max(0, STEPS.findIndex((s) => s.fields.some((f) => f in result.errors!)));
@@ -202,7 +260,10 @@ export function ApplicationForm() {
     <form
       ref={formRef}
       onSubmit={onSubmit}
-      onChange={(e) => clearError((e.target as EventTarget & { name?: string }).name ?? "")}
+      onChange={(e) => {
+        clearError((e.target as EventTarget & { name?: string }).name ?? "");
+        saveDraft(e.currentTarget);
+      }}
       noValidate
       aria-describedby={state.status === "error" ? "form-status" : undefined}
     >
@@ -332,6 +393,15 @@ export function ApplicationForm() {
       {state.status === "error" ? (
         <p id="form-status" role="alert" className="mt-6 rounded-xl border border-error/30 bg-error/5 px-4 py-3 text-sm text-error">
           {state.message}
+          {failed ? (
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-3 block rounded-full bg-berry px-5 py-2 font-semibold text-cream transition-colors hover:bg-berry-deep"
+            >
+              Refresh page
+            </button>
+          ) : null}
         </p>
       ) : null}
 
