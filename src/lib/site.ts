@@ -18,13 +18,12 @@ export const site = {
     {
       name: "Ayesha Owais",
       role: "Host",
-      headline: "Agentic AI Engineer & Technical Content Writer",
       linkedin: "https://www.linkedin.com/in/ayesha-owais-58402a405/",
       photo: "/images/host-ayesha-owais.jpg",
     },
     {
       name: "Ayesha Mughal",
-      role: "Host",
+      role: "Host · Agentic AI Engineer & Technical Content Writer",
       linkedin: "https://www.linkedin.com/in/ayesha-mughal-in-tech/",
       photo: "/images/host-ayesha-mughal.png",
     },
