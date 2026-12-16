@@ -19,7 +19,7 @@ type PhotoProps = {
 const EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
 
 /** Finds the image whatever its extension (hero-1.jpg, hero-1.png, hero-1.webp…). */
-function resolve(src: string) {
+export function resolve(src: string) {
   const base = src.replace(/\.(jpe?g|png|webp)$/i, "");
   for (const ext of EXTENSIONS) {
     const candidate = base + ext;

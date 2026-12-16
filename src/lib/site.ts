@@ -28,6 +28,21 @@ export const site = {
       photo: "/images/host-ayesha-mughal.png",
     },
   ],
+  /** Organising team shown under the hosts. Photos are optional: until the file exists, the first letter shows. */
+  team: [
+    {
+      name: "Musfira Owais",
+      role: "Tech Lead",
+      link: { kind: "github", url: "https://github.com/" },
+      photo: "/images/team-musfira-owais.jpg",
+    },
+    {
+      name: "Humema Israr",
+      role: "Media Lead",
+      link: { kind: "linkedin", url: "https://www.linkedin.com/in/humema-israr-b184342b5/" },
+      photo: "/images/team-humema-israr.jpg",
+    },
+  ],
   social: {
     linkedin: "https://www.linkedin.com/",
   },
