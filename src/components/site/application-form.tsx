@@ -238,9 +238,19 @@ export function ApplicationForm() {
         <Field name="phone" label="Contact number" error={err("phone")}>
           <input id="phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+92 3xx xxxxxxx" className={`${inputBase} ${border("phone")}`} {...aria("phone")} />
         </Field>
-        <Field name="occupation" label="What do you currently do?" error={err("occupation")}>
-          <input id="occupation" name="occupation" placeholder="Student, freelancer, designer…" className={`${inputBase} ${border("occupation")}`} {...aria("occupation")} />
-        </Field>
+        <div className="sm:col-span-2">
+          <LongAnswer
+            name="occupation"
+            label="What do you currently do?"
+            placeholder="Student, freelancer, designer, developer… tell us a little."
+            min={2}
+            max={1000}
+            rows={2}
+            error={err("occupation")}
+            aria={aria("occupation")}
+            border={border("occupation")}
+          />
+        </div>
         <Field name="linkedinUrl" label="LinkedIn profile" optional error={err("linkedinUrl")} className="sm:col-span-2">
           <input id="linkedinUrl" name="linkedinUrl" type="url" inputMode="url" placeholder="linkedin.com/in/your-name" className={`${inputBase} ${border("linkedinUrl")}`} {...aria("linkedinUrl")} />
         </Field>
