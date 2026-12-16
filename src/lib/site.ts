@@ -33,7 +33,7 @@ export const site = {
     {
       name: "Musfira Owais",
       role: "Tech Lead",
-      link: { kind: "github", url: "https://github.com/maryam-sheikh-123" },
+      link: { kind: "github", url: "https://github.com/Musfira-123" },
       photo: "/images/team-musfira-owais.jpg",
     },
     {
