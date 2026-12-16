@@ -18,6 +18,7 @@ export const site = {
     {
       name: "Ayesha Owais",
       role: "Host",
+      headline: "Agentic AI Engineer & Technical Content Writer",
       linkedin: "https://www.linkedin.com/in/ayesha-owais-58402a405/",
       photo: "/images/host-ayesha-owais.jpg",
     },
@@ -39,7 +40,7 @@ export const site = {
     },
     {
       name: "Humema Israr",
-      role: "Media Lead",
+      role: "Media Lead & Founder Experience Lead",
       link: { kind: "linkedin", url: "https://www.linkedin.com/in/humema-israr-b184342b5/" },
       photo: "/images/team-humema-israr.jpg",
     },

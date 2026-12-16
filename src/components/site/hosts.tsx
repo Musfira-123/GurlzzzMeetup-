@@ -9,6 +9,8 @@ import { SectionHeading } from "./section-heading";
 type Person = {
   name: string;
   role: string;
+  /** Optional one-line headline under the role, like a LinkedIn headline. */
+  headline?: string;
   photo: string;
   link: { kind: "github" | "linkedin"; url: string };
 };
@@ -46,6 +48,7 @@ function PersonCard({ person, size }: { person: Person; size: "lg" | "md" }) {
       <Avatar person={person} size={size} />
       <h3 className={`mt-5 font-semibold text-ink ${size === "lg" ? "text-2xl" : "text-xl"}`}>{person.name}</h3>
       <p className="mt-1.5 rounded-full bg-blush-soft px-3 py-0.5 text-sm font-semibold text-berry">{person.role}</p>
+      {person.headline && <p className="mt-3 max-w-xs text-sm font-medium text-ink/75">{person.headline}</p>}
       {hasProfile && (
       <a
         href={person.link.url}
