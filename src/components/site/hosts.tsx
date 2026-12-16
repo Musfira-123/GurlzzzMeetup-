@@ -35,6 +35,8 @@ function Avatar({ person, size }: { person: Person; size: "lg" | "md" }) {
 
 function PersonCard({ person, size }: { person: Person; size: "lg" | "md" }) {
   const Icon = person.link.kind === "github" ? GitHubIcon : LinkedInIcon;
+  // A bare "https://github.com/" is a placeholder, not a profile: hide the button rather than send people to the homepage.
+  const hasProfile = new URL(person.link.url).pathname.replace(/\/+$/, "") !== "";
   return (
     <article
       className={`flex h-full flex-col items-center rounded-[1.75rem] border-2 border-blush bg-cream text-center ${
@@ -44,6 +46,7 @@ function PersonCard({ person, size }: { person: Person; size: "lg" | "md" }) {
       <Avatar person={person} size={size} />
       <h3 className={`mt-5 font-semibold text-ink ${size === "lg" ? "text-2xl" : "text-xl"}`}>{person.name}</h3>
       <p className="mt-1.5 rounded-full bg-blush-soft px-3 py-0.5 text-sm font-semibold text-berry">{person.role}</p>
+      {hasProfile && (
       <a
         href={person.link.url}
         target="_blank"
@@ -54,6 +57,7 @@ function PersonCard({ person, size }: { person: Person; size: "lg" | "md" }) {
         {person.link.kind === "github" ? "GitHub" : "LinkedIn"}
         <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
       </a>
+      )}
     </article>
   );
 }
