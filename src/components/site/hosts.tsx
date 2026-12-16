@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { LinkedInIcon } from "@/components/brand-icons";
 import { Reveal } from "@/components/reveal";
@@ -14,14 +15,8 @@ export function Hosts() {
           {site.hosts.map((h, i) => (
             <Reveal as="li" key={h.name} delay={i * 100}>
               <article className="flex h-full flex-col items-center rounded-[1.75rem] border-2 border-blush bg-cream p-7 text-center">
-                {/* Initial until a real photo is added */}
-                <div
-                  aria-hidden
-                  className={`flex size-32 items-center justify-center rounded-full border-4 border-blush text-5xl font-semibold ${
-                    i % 2 ? "bg-berry text-cream" : "bg-blush-soft text-berry"
-                  }`}
-                >
-                  {h.name.charAt(0)}
+                <div className="relative size-32 overflow-hidden rounded-full border-4 border-blush bg-blush-soft">
+                  <Image src={h.photo} alt={`Photo of ${h.name}`} fill sizes="128px" className="object-cover" />
                 </div>
                 <h3 className="mt-5 text-2xl font-semibold text-ink">{h.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-ink-soft">{h.role}</p>
