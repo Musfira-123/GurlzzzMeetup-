@@ -26,11 +26,10 @@ export const site = {
       photo: "/images/host-ayesha-owais.jpg",
     },
     {
-      // Placeholder: replace with the co-founder's real name, LinkedIn and photo.
-      name: "Hurulai Nuez",
+      name: "Hoor Owais",
       role: "Co-Founder",
-      link: { kind: "linkedin", url: "https://www.linkedin.com/" },
-      photo: "/images/team-co-founder.jpg",
+      link: { kind: "linkedin", url: "https://www.linkedin.com/in/hoor-sheikh-6a8335404/" },
+      photo: "/images/team-hoor-owais.png",
     },
     {
       name: "Ayesha Mughal",
